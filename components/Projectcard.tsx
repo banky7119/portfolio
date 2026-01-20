@@ -2,50 +2,35 @@
 
 import { motion } from "framer-motion";
 
-type ProjectCardProps = {
+interface ProjectCardProps {
   title: string;
   description: string;
   tech: string[];
   link?: string;
-};
+}
 
-export default function ProjectCard({
-  title,
-  description,
-  tech,
-  link,
-}: ProjectCardProps) {
+export default function ProjectCard({ title, description, tech, link }: ProjectCardProps) {
   return (
     <motion.div
-      className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-white/30 transition"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+      className="bg-white/10 p-6 rounded-2xl backdrop-blur-md border border-white/20 hover:scale-105 hover:shadow-lg transition"
       whileHover={{ scale: 1.05 }}
     >
-      <h3 className="text-xl font-semibold mb-2">{title}</h3>
-
+      <h3 className="text-xl font-bold mb-2">{title}</h3>
       <p className="text-white/70 mb-4">{description}</p>
-
       <div className="flex flex-wrap gap-2 mb-4">
-        {tech.map((item) => (
-          <span
-            key={item}
-            className="text-xs px-3 py-1 rounded-full bg-white/10"
-          >
-            {item}
+        {tech.map((t, i) => (
+          <span key={i} className="px-3 py-1 bg-white/10 rounded-full text-xs hover:bg-white/20 transition">
+            {t}
           </span>
         ))}
       </div>
-
       {link && (
         <a
           href={link}
           target="_blank"
-          className="text-sm text-white underline underline-offset-4 hover:text-gray-300"
+          className="text-sm text-white/70 underline hover:text-white transition"
         >
-          View Project →
+          View Project
         </a>
       )}
     </motion.div>
